@@ -13,6 +13,20 @@ and the eBay Browse API.
 
 ---
 
+## Why I chose this project
+
+I collect VeeFriends trading cards and kept track of them in a large Excel spreadsheet: more
+than 300 cards across many parallels, serial numbers, grades and insert sets. The spreadsheet
+held everything, but simple questions were slow to answer: *How many 1/1s do I have? Which
+cards are worth the most right now? Which ones should I sell?* Card prices also change from
+week to week, and checking eBay card by card isn't practical.
+
+This project turns that spreadsheet into something useful: a visual dashboard, approximate
+values from live eBay listings, daily alerts when a card may be worth selling, and an AI that
+answers questions in plain English. It was a chance to apply the course's AI/ML ideas, such as
+working with a large language model, prompt design and evaluating model accuracy, to a real
+dataset I care about.
+
 ## What it does
 
 | Page | What you see |
@@ -51,6 +65,22 @@ The sidebar has filters (set, rarity, card type, grade, search) that apply to th
 3. **AI-filled import template.** Anyone can download a standard template from the app and
    let an AI assistant fill it in from a list or photos of their cards, using a ready-made
    prompt (see *Use your own collection* below).
+
+## Technologies and tools
+
+| Tool | Used for |
+|---|---|
+| **Python 3.13** | Everything |
+| **pandas** | Loading, cleaning and summarizing the card data; computing the correct answers for the AI test |
+| **openpyxl** | Reading the Excel inventory and building the import template |
+| **Streamlit** | The web app (pages, sidebar filters, chat, file upload) |
+| **Plotly** | Interactive charts |
+| **Claude API** (`anthropic` SDK, model `claude-opus-5-5`) | Answering questions about the collection; prompt caching keeps repeated questions fast and cheap |
+| **eBay Browse API** (`requests`) | Current asking prices and card photos |
+| **python-dotenv** | Keeping API keys in a private `.env` file |
+| **macOS launchd** | Running the eBay check automatically every day at 9 AM |
+| **Git and GitHub** | Version control and sharing |
+| **Claude Code** | AI coding assistant used while building the project |
 
 ## How the values work (please read)
 
@@ -152,6 +182,39 @@ launchctl bootout gui/$(id -u)/com.veefriends.dailycheck
 | `make_sample_data.py` | Builds the made-up `sample_collection.csv` and `sample_prices.csv` |
 | `make_no_cost_copy.py` | Makes a copy of the inventory spreadsheet with all costs removed |
 | `.streamlit/config.toml` | The app's dark theme |
+
+## Results and conclusions
+
+**Results**
+
+- **The AI answered 20 of 20 test questions correctly (100%)**, covering counting, card
+  lookups, values, and questions it should refuse. The test was run on two versions of the
+  real inventory (294 and 322 cards), and both scored 20 of 20.
+- **eBay pricing found a value for 219 of 258 kinds of card (85%).** 76 of those prices are
+  high confidence (5+ listings), 64 medium and 79 low. Cards with no value are mostly rare
+  1/1s and graded cards with no current listings.
+- **The daily check runs on its own** every morning, saves a price history, and flags cards
+  that newly cross $100 or jump 20% or more.
+- **The import template** let a made-up collection, written as an AI-style table, load
+  correctly. Missing details were filled in with sensible defaults, and invalid rows were
+  skipped with a clear note.
+
+**Conclusions**
+
+- **Giving the LLM the whole table worked better than expected.** For a collection of a few
+  hundred cards, sending the full (cost-free) table with clear instructions was enough to
+  get accurate counts and lookups. No database or search step was needed. A much larger
+  collection would need a different approach, such as letting the model run pandas queries.
+- **Testing against pandas answers was essential.** Writing the correct answers in code made
+  it possible to check the AI's accuracy objectively instead of judging answers by eye. The
+  instructions spell out the tricky parts, such as counting copies (the Qty column) rather
+  than rows.
+- **Data quality matters more than the model.** The hardest parts were cleaning the
+  spreadsheet and matching eBay listing titles to the right card. Asking prices are only an
+  estimate, and sold prices, which aren't available to individual developers, would be more
+  accurate.
+- **Privacy was built in from the start.** Purchase costs are removed when the data is loaded,
+  so they can't reach the app, the AI or GitHub.
 
 ## Limitations
 
