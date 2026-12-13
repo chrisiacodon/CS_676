@@ -1,0 +1,20 @@
+# Secrets - never upload these
+.env
+.streamlit/secrets.toml
+
+# Virtual environment (installed packages - anyone can recreate it from requirements.txt)
+.venv/
+
+# Python and Mac clutter
+__pycache__/
+*.pyc
+.DS_Store
+
+# The real spreadsheet - it holds costs, eBay order numbers and buyer names.
+# GitHub will get a small made-up sample file instead.
+*.xlsx
+
+# eBay prices for your real cards (shows exactly what you own)
+prices.csv
+eval_results.csv
+price_history.csv

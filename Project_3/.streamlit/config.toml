@@ -1,0 +1,7 @@
+# App look: black background, light text, blue accents.
+[theme]
+base = "dark"
+backgroundColor = "#0b0b0b"
+secondaryBackgroundColor = "#191919"
+textColor = "#efefef"
+primaryColor = "#338ced"

@@ -1,0 +1,7 @@
+pandas>=3.1
+openpyxl>=3.1
+streamlit>=1.68
+plotly>=7.2
+anthropic>=2.18
+python-dotenv>=1.2
+requests>=2.34
