@@ -15,17 +15,35 @@ and the eBay Browse API.
 
 ## Why I chose this project
 
-I collect VeeFriends trading cards and kept track of them in a large Excel spreadsheet: more
-than 300 cards across many parallels, serial numbers, grades and insert sets. The spreadsheet
-held everything, but simple questions were slow to answer: *How many 1/1s do I have? Which
-cards are worth the most right now? Which ones should I sell?* Card prices also change from
-week to week, and checking eBay card by card isn't practical.
+The reasons for this project are set out in my
+[project proposal](https://github.com/chrisiacodon/CS_676/blob/main/CS676%20Project%203%20Proposal.docx).
+In short:
 
-This project turns that spreadsheet into something useful: a visual dashboard, approximate
-values from live eBay listings, daily alerts when a card may be worth selling, and an AI that
-answers questions in plain English. It was a chance to apply the course's AI/ML ideas, such as
-working with a large language model, prompt design and evaluating model accuracy, to a real
-dataset I care about.
+VeeFriends is a collectible brand created by Gary Vaynerchuk, with hundreds of illustrated
+characters that represent positive traits and values. It has expanded into trading cards made
+with Topps. Like sports cards, they come in different sets, editions and rarity levels, so
+managing a collection gets complicated as it grows. I wanted an AI-powered tool that lets a
+collector **organize, search and analyze a collection using natural language**, built on data
+from my own collection.
+
+The proposal had three goals, all met:
+
+| Proposal goal | Where it is in the app |
+|---|---|
+| **Inventory management**: import and organize card data | Spreadsheet loader and cleaning, the import template, the All cards page |
+| **Natural-language queries** with an LLM | The 💬 Ask AI page, tested with predefined questions (`evaluate.py`) |
+| **Collection analysis**: summaries and visualizations by set, rarity and character, and collection completeness | Overview, Rarity & card types, Characters & timeline, and Set completeness pages |
+
+**Changes from the proposal:**
+
+- **Purchase prices were left out on purpose.** The proposal mentioned purchase prices and
+  total spending. I decided my costs should stay private, so they are removed when the data
+  is loaded and never reach the app, the AI or GitHub.
+- **Two "future enhancements" were added:** *market valuation* (eBay asking prices, daily
+  sell alerts) and a first step toward *card identification* (an AI prompt that turns a list
+  or photos of cards into the import template).
+- **The scope was narrowed** to 2025 and 2026 Topps Chrome, the sets that make up most of the
+  collection.
 
 ## What it does
 
